@@ -43,7 +43,7 @@ figure{margin:18px 0;text-align:center}
 .episode{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--glass-line);border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:var(--glass-shadow)}
 .episode h3{margin:4px 0 8px;font-size:18px}
 audio{width:100%}
-footer{text-align:center;color:#4d5f6e;font-size:13px;padding:24px 12px 36px}
+footer{text-align:center;color:#3d4f5e;font-size:13px;padding:24px 12px 36px;text-shadow:0 1px 10px rgba(255,255,255,.85),0 0 3px rgba(255,255,255,.9)}
 .pager{display:flex;justify-content:space-between;margin-top:36px;font-size:14px}
 code{word-break:break-all;background:rgba(255,255,255,.5);padding:2px 6px;border:1px solid var(--glass-line);border-radius:6px}
 @media(max-width:640px){.topbar{padding:10px 4px}.topbar a{display:inline-block;margin:5px 9px;font-size:12.5px;letter-spacing:.16em}main a{overflow-wrap:anywhere}.hero .photo,.hero .panel{flex:1 1 100%}.hero .photo{min-height:220px}}
