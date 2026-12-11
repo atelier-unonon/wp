@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liquid Glass 試作2（普代浜） — Walter Purple</title>
+<style>
+  /* 六文字の隷書体：青柳隷書しも（書・青柳衡山／制作・SIMO、武蔵システム配布の無料フォント。商用利用可、無料再配布可）。
+     6文字分だけを抽出したサブセット（2.8KB）を埋め込み、どの端末でも同じ隷書体で表示します。 */
+  @font-face {
+    font-family: "AoyagiReisho";
+    src: url(data:font/woff2;base64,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) format("woff2");
+    font-display: swap;
+  }
+
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#06121f;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  #gl { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  .char { position:fixed; left:0; top:0; display:flex; align-items:center; justify-content:center;
+    color:#dcb96e; pointer-events:none; text-shadow:0 1px 12px rgba(6,18,31,.6), 0 0 3px rgba(6,18,31,.4);
+    font-family:"AoyagiReisho","隷書体","DF隷書体","DFP隷書体","HG隷書体","HGP隷書体","DFPReisho","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
+    transform:translate(-50%,-50%); }
+  .char.glassCss { border-radius:50%; background:rgba(255,255,255,.13);
+    backdrop-filter:blur(10px) saturate(1.35); -webkit-backdrop-filter:blur(10px) saturate(1.35);
+    border:1px solid rgba(255,255,255,.4); box-shadow:0 6px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.5); }
+  .mean { position:fixed; left:0; top:0; transform:translate(-50%,0); color:#fff;
+    font-size:13px; letter-spacing:.22em; white-space:nowrap; pointer-events:none;
+    text-shadow:0 1px 8px rgba(0,0,0,.75), 0 0 3px rgba(0,0,0,.5); }
+  #hint { position:fixed; left:50%; top:18px; transform:translateX(-50%);
+    color:rgba(255,255,255,.88); font-size:12.5px; letter-spacing:.1em; white-space:nowrap;
+    text-shadow:0 1px 8px rgba(0,0,0,.65); pointer-events:none; }
+  #soundBtn { position:fixed; right:16px; bottom:16px; z-index:5; background:rgba(255,255,255,.16);
+    color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:8px 16px;
+    font-size:13px; letter-spacing:.06em; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); cursor:pointer; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hint">ご自身で真ん中に言葉を並べてください</div>
+<button id="soundBtn">音声 オン</button>
+
+<script>
+(function () {
+  var CHARS = ['愛', '光', '徳', '和', '命', '福'];
+  var MEANINGS = ['慈しみ', '希望', '善き心', '調和', '生命', '祝福'];
+  var canvas = document.getElementById('gl');
+
+  var vid = document.createElement('video');
+  vid.src = 'glass_bg2.mp4';
+  vid.muted = true;
+  vid.loop = true;
+  vid.autoplay = true;
+  vid.playsInline = true;
+  vid.setAttribute('playsinline', '');
+  vid.addEventListener('canplay', function () {
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+  });
+  var sBtn = document.getElementById('soundBtn');
+  function setSound(on) {
+    vid.muted = !on;
+    if (on) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    sBtn.textContent = on ? '音声 オフ' : '音声 オン';
+  }
+  sBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setSound(vid.muted);
+  });
+  // Sound-on by default: try unmuted playback; browsers that refuse it
+  // unmute on the very first touch anywhere on the page.
+  vid.addEventListener('canplay', function () {
+    vid.muted = false;
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () {});
+    setTimeout(function () {
+      if (vid.muted || vid.paused) {
+        vid.muted = true;
+        var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function () {});
+        sBtn.textContent = '音声 オン';
+        var unlock = function () {
+          setSound(true);
+          window.removeEventListener('pointerdown', unlock);
+        };
+        window.addEventListener('pointerdown', unlock);
+      } else {
+        sBtn.textContent = '音声 オフ';
+      }
+    }, 350);
+  });
+
+  // ---- layout / circle state ----
+  var W = 0, H = 0, DPR = 1, D = 90, R = 45;
+  var circles = [];
+  for (var i = 0; i < 6; i++) {
+    circles.push({ hx: 0, hy: 0, cx: 0, cy: 0, tx: 0, ty: 0, boost: 0, boostT: 0, moved: false });
+  }
+  var labels = [];
+  var meanLabels = [];
+  for (var j = 0; j < 6; j++) {
+    var d = document.createElement('div');
+    d.className = 'char';
+    d.textContent = CHARS[j];
+    document.body.appendChild(d);
+    labels.push(d);
+    var m = document.createElement('div');
+    m.className = 'mean';
+    m.textContent = MEANINGS[j];
+    document.body.appendChild(m);
+    meanLabels.push(m);
+  }
+  function layout() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    D = Math.max(54, Math.min(98, W * 0.135));
+    R = D / 2;
+    var gap = D * 0.22;
+    var total = 6 * D + 5 * gap;
+    var x0 = (W - total) / 2 + R;
+    var homeY = H - R - Math.max(30, H * 0.055);
+    for (var i = 0; i < 6; i++) {
+      var c = circles[i];
+      c.hx = x0 + i * (D + gap);
+      c.hy = homeY;
+      if (!c.moved) { c.cx = c.tx = c.hx; c.cy = c.ty = c.hy; }
+    }
+    for (var j = 0; j < 6; j++) {
+      labels[j].style.width = D + 'px';
+      labels[j].style.height = D + 'px';
+      labels[j].style.fontSize = Math.round(D * 0.46) + 'px';
+    }
+  }
+
+  var gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  if (!gl) {
+    // CSS glass fallback: show the video directly; the labels become the glass circles.
+    vid.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;object-fit:cover;';
+    document.body.appendChild(vid);
+    var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function () {});
+    canvas.style.display = 'none';
+    for (var k = 0; k < 6; k++) labels[k].classList.add('glassCss');
+    layout();
+    var rafF = 0;
+    var drawF = function () {
+      rafF = 0;
+      for (var i = 0; i < 6; i++) {
+        var c = circles[i];
+        c.cx += (c.tx - c.cx) * 0.25; c.cy += (c.ty - c.cy) * 0.25;
+        labels[i].style.left = c.cx + 'px';
+        labels[i].style.top = c.cy + 'px';
+        meanLabels[i].style.left = c.cx + 'px';
+        meanLabels[i].style.top = (c.cy + R + 12) + 'px';
+      }
+      if (dragging || Math.abs(circles[0].tx - circles[0].cx) > 0.5) requestF();
+    };
+    var requestF = function () { if (!rafF) rafF = requestAnimationFrame(drawF); };
+    window.addEventListener('resize', function () { layout(); requestF(); });
+    attachDrag(requestF);
+    requestF();
+    return;
+  }
+
+  var vsrc = '#version 300 es\n' +
+    'layout(location=0) in vec2 aPos;\n' +
+    'void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }';
+
+  var fsrc = '#version 300 es\n' +
+    'precision highp float;\n' +
+    'uniform sampler2D uTex;\n' +
+    'uniform vec2 uRes;\n' +
+    'uniform vec2 uImg;\n' +
+    'uniform vec3 uCir[6];\n' +   // x, y (px, y-down), radius px
+    'uniform float uBoost[6];\n' +
+    'out vec4 fragColor;\n' +
+    'vec2 coverUV(vec2 px){\n' +
+    '  float sa = uRes.x / uRes.y;\n' +
+    '  float ia = uImg.x / uImg.y;\n' +
+    '  vec2 uv = px / uRes;\n' +
+    '  if (sa > ia) { float s = ia / sa; uv.y = uv.y * s + (1.0 - s) * 0.5; }\n' +
+    '  else { float s = sa / ia; uv.x = uv.x * s + (1.0 - s) * 0.5; }\n' +
+    '  return uv;\n' +
+    '}\n' +
+    'void main(){\n' +
+    '  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);\n' +
+    '  vec2 uv = coverUV(px);\n' +
+    '  vec3 col = texture(uTex, uv).rgb;\n' +
+    '  float bestD = 1e9; vec2 bestGrad = vec2(0.0); vec2 bestC = vec2(0.0); float bestR = 1.0; float bestB = 0.0;\n' +
+    '  for (int i = 0; i < 6; i++) {\n' +
+    '    vec2 rel = px - uCir[i].xy;\n' +
+    '    float d = length(rel) - uCir[i].z;\n' +
+    '    if (d < bestD) { bestD = d; bestGrad = rel / max(length(rel), 1e-4); bestC = uCir[i].xy; bestR = uCir[i].z; bestB = uBoost[i]; }\n' +
+    '  }\n' +
+    '  if (bestD < 2.0) {\n' +
+    '    float bevel = bestR * 0.52;\n' +
+    '    float t = clamp(-bestD / bevel, 0.0, 1.0);\n' +
+    '    float rim = pow(1.0 - t, 2.0);\n' +
+    '    vec2 off = -bestGrad * rim * bestR * (0.34 + bestB * 0.30);\n' +
+    '    vec2 inner = bestC + (px - bestC) * 0.93;\n' +
+    '    vec2 spx = inner + off;\n' +
+    '    vec2 suv = coverUV(spx);\n' +
+    '    vec2 suvR = coverUV(spx + off * 0.10);\n' +
+    '    vec2 suvB = coverUV(spx - off * 0.10);\n' +
+    '    vec3 gcol = vec3(texture(uTex, suvR).r, texture(uTex, suv).g, texture(uTex, suvB).b);\n' +
+    '    gcol = mix(gcol, vec3(0.94, 0.92, 1.0), 0.10);\n' +
+    '    float spec = pow(clamp(bestGrad.y * -0.5 + 0.5, 0.0, 1.0), 3.0) * rim * 0.35;\n' +
+    '    gcol += spec;\n' +
+    '    float aa = smoothstep(2.0, -1.0, bestD);\n' +
+    '    col = mix(col, gcol, aa);\n' +
+    '  }\n' +
+    '  fragColor = vec4(col, 1.0);\n' +
+    '}';
+
+  function compile(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); }
+    return s;
+  }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsrc));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  var vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  var uRes = gl.getUniformLocation(prog, 'uRes');
+  var uImg = gl.getUniformLocation(prog, 'uImg');
+  var uCir = gl.getUniformLocation(prog, 'uCir');
+  var uBoost = gl.getUniformLocation(prog, 'uBoost');
+
+  var tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([6, 18, 31, 255]));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+  function resize() {
+    layout();
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    requestRender();
+  }
+  window.addEventListener('resize', resize);
+
+  var raf = 0;
+  function render() {
+    raf = 0;
+    if (vid.readyState >= 2) {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid);
+    }
+    var cirArr = new Float32Array(18);
+    var boostArr = new Float32Array(6);
+    var anyMoving = false;
+    for (var i = 0; i < 6; i++) {
+      var c = circles[i];
+      c.cx += (c.tx - c.cx) * 0.25;
+      c.cy += (c.ty - c.cy) * 0.25;
+      c.boost += (c.boostT - c.boost) * 0.12;
+      if (Math.abs(c.tx - c.cx) > 0.4 || Math.abs(c.ty - c.cy) > 0.4) anyMoving = true;
+      cirArr[i * 3] = c.cx * DPR; cirArr[i * 3 + 1] = c.cy * DPR; cirArr[i * 3 + 2] = R * DPR;
+      boostArr[i] = c.boost;
+      labels[i].style.left = c.cx + 'px';
+      labels[i].style.top = c.cy + 'px';
+      meanLabels[i].style.left = c.cx + 'px';
+      meanLabels[i].style.top = (c.cy + R + 12) + 'px';
+    }
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform2f(uImg, vid.videoWidth || 16, vid.videoHeight || 9);
+    gl.uniform3fv(uCir, cirArr);
+    gl.uniform1fv(uBoost, boostArr);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (anyMoving || dragging || !vid.paused) requestRender();
+  }
+  function requestRender() { if (!raf) raf = requestAnimationFrame(render); }
+
+  // ---- drag (shared with fallback via attachDrag) ----
+  var dragging = -1, dragDX = 0, dragDY = 0;
+  function attachDrag(req) {
+    canvas.addEventListener('pointerdown', function (e) { down(e, req); });
+    labels.forEach(function (lb, idx) {
+      lb.style.pointerEvents = 'none';
+    });
+    window.addEventListener('pointermove', function (e) { move(e, req); }, { passive: false });
+    window.addEventListener('pointerup', function () { up(req); });
+  }
+  function down(e, req) {
+    for (var i = 5; i >= 0; i--) {
+      var c = circles[i];
+      var dx = e.clientX - c.cx, dy = e.clientY - c.cy;
+      if (dx * dx + dy * dy <= R * R * 1.15) {
+        dragging = i; dragDX = e.clientX - c.tx; dragDY = e.clientY - c.ty;
+        c.boostT = 1; c.moved = true;
+        req(); e.preventDefault(); return;
+      }
+    }
+  }
+  function move(e, req) {
+    if (dragging < 0) return;
+    var c = circles[dragging];
+    c.tx = e.clientX - dragDX; c.ty = e.clientY - dragDY;
+    req(); e.preventDefault();
+  }
+  function up(req) {
+    if (dragging >= 0) circles[dragging].boostT = 0;
+    dragging = -1; req();
+  }
+  attachDrag(requestRender);
+
+  resize();
+  requestRender();
+})();
+</script>
+</body>
+</html>
