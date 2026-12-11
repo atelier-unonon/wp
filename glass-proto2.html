@@ -9,12 +9,15 @@
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
   #gl { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   .char { position:fixed; left:0; top:0; display:flex; align-items:center; justify-content:center;
-    color:#fffdf4; pointer-events:none; text-shadow:0 1px 12px rgba(6,18,31,.55), 0 0 2px rgba(6,18,31,.35);
+    color:#dcb96e; pointer-events:none; text-shadow:0 1px 12px rgba(6,18,31,.6), 0 0 3px rgba(6,18,31,.4);
     font-family:"隷書体","DF隷書体","DFP隷書体","HG隷書体","HGP隷書体","DFPReisho","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
     transform:translate(-50%,-50%); }
   .char.glassCss { border-radius:50%; background:rgba(255,255,255,.13);
     backdrop-filter:blur(10px) saturate(1.35); -webkit-backdrop-filter:blur(10px) saturate(1.35);
     border:1px solid rgba(255,255,255,.4); box-shadow:0 6px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.5); }
+  .mean { position:fixed; left:0; top:0; transform:translate(-50%,0); color:#fff;
+    font-size:13px; letter-spacing:.22em; white-space:nowrap; pointer-events:none;
+    text-shadow:0 1px 8px rgba(0,0,0,.75), 0 0 3px rgba(0,0,0,.5); }
   #hint { position:fixed; left:50%; top:18px; transform:translateX(-50%);
     color:rgba(255,255,255,.88); font-size:12.5px; letter-spacing:.1em; white-space:nowrap;
     text-shadow:0 1px 8px rgba(0,0,0,.65); pointer-events:none; }
@@ -31,6 +34,7 @@
 <script>
 (function () {
   var CHARS = ['愛', '光', '徳', '和', '命', '福'];
+  var MEANINGS = ['慈しみ', '希望', '善き心', '調和', '生命', '祝福'];
   var canvas = document.getElementById('gl');
 
   var vid = document.createElement('video');
@@ -44,10 +48,35 @@
     var p = vid.play(); if (p && p.catch) p.catch(function () {});
   });
   var sBtn = document.getElementById('soundBtn');
-  sBtn.addEventListener('click', function () {
-    vid.muted = !vid.muted;
-    if (!vid.muted) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
-    sBtn.textContent = vid.muted ? '音声 オン' : '音声 オフ';
+  function setSound(on) {
+    vid.muted = !on;
+    if (on) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    sBtn.textContent = on ? '音声 オフ' : '音声 オン';
+  }
+  sBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setSound(vid.muted);
+  });
+  // Sound-on by default: try unmuted playback; browsers that refuse it
+  // unmute on the very first touch anywhere on the page.
+  vid.addEventListener('canplay', function () {
+    vid.muted = false;
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () {});
+    setTimeout(function () {
+      if (vid.muted || vid.paused) {
+        vid.muted = true;
+        var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function () {});
+        sBtn.textContent = '音声 オン';
+        var unlock = function () {
+          setSound(true);
+          window.removeEventListener('pointerdown', unlock);
+        };
+        window.addEventListener('pointerdown', unlock);
+      } else {
+        sBtn.textContent = '音声 オフ';
+      }
+    }, 350);
   });
 
   // ---- layout / circle state ----
@@ -57,12 +86,18 @@
     circles.push({ hx: 0, hy: 0, cx: 0, cy: 0, tx: 0, ty: 0, boost: 0, boostT: 0, moved: false });
   }
   var labels = [];
+  var meanLabels = [];
   for (var j = 0; j < 6; j++) {
     var d = document.createElement('div');
     d.className = 'char';
     d.textContent = CHARS[j];
     document.body.appendChild(d);
     labels.push(d);
+    var m = document.createElement('div');
+    m.className = 'mean';
+    m.textContent = MEANINGS[j];
+    document.body.appendChild(m);
+    meanLabels.push(m);
   }
   function layout() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -72,7 +107,7 @@
     var gap = D * 0.22;
     var total = 6 * D + 5 * gap;
     var x0 = (W - total) / 2 + R;
-    var homeY = H - R - Math.max(30, H * 0.055);
+    var homeY = H * 0.5;
     for (var i = 0; i < 6; i++) {
       var c = circles[i];
       c.hx = x0 + i * (D + gap);
@@ -103,6 +138,8 @@
         c.cx += (c.tx - c.cx) * 0.25; c.cy += (c.ty - c.cy) * 0.25;
         labels[i].style.left = c.cx + 'px';
         labels[i].style.top = c.cy + 'px';
+        meanLabels[i].style.left = c.cx + 'px';
+        meanLabels[i].style.top = (c.cy + R + 12) + 'px';
       }
       if (dragging || Math.abs(circles[0].tx - circles[0].cx) > 0.5) requestF();
     };
@@ -226,6 +263,8 @@
       boostArr[i] = c.boost;
       labels[i].style.left = c.cx + 'px';
       labels[i].style.top = c.cy + 'px';
+      meanLabels[i].style.left = c.cx + 'px';
+      meanLabels[i].style.top = (c.cy + R + 12) + 'px';
     }
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform2f(uImg, vid.videoWidth || 16, vid.videoHeight || 9);
