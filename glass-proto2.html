@@ -17,6 +17,7 @@
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
   #gl { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   .char { position:fixed; left:0; top:0; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle, rgba(4,12,22,.40) 0%, rgba(4,12,22,.16) 55%, rgba(4,12,22,0) 72%);
     color:#dcb96e; pointer-events:none; text-shadow:0 1px 12px rgba(6,18,31,.6), 0 0 3px rgba(6,18,31,.4);
     font-family:"AoyagiReisho","隷書体","DF隷書体","DFP隷書体","HG隷書体","HGP隷書体","DFPReisho","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
     transform:translate(-50%,-50%); }
@@ -24,13 +25,17 @@
     backdrop-filter:blur(10px) saturate(1.35); -webkit-backdrop-filter:blur(10px) saturate(1.35);
     border:1px solid rgba(255,255,255,.4); box-shadow:0 6px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.5); }
   .mean { position:fixed; left:0; top:0; transform:translate(-50%,0); color:#fff;
+    padding:7px 16px; border-radius:999px;
+    background:radial-gradient(ellipse at center, rgba(4,12,22,.52) 0%, rgba(4,12,22,.28) 55%, rgba(4,12,22,0) 75%);
     font-size:13px; letter-spacing:.22em; white-space:nowrap; pointer-events:none;
     text-shadow:0 1px 8px rgba(0,0,0,.75), 0 0 3px rgba(0,0,0,.5); }
-  #hint { position:fixed; left:50%; top:18px; transform:translateX(-50%);
-    color:rgba(255,255,255,.88); font-size:12.5px; letter-spacing:.1em; white-space:nowrap;
+  #hint { position:fixed; left:50%; top:calc(18px + env(safe-area-inset-top)); transform:translateX(-50%);
+    padding:8px 20px; border-radius:999px;
+    background:radial-gradient(ellipse at center, rgba(4,12,22,.5) 0%, rgba(4,12,22,.26) 55%, rgba(4,12,22,0) 75%);
+    color:rgba(255,255,255,.92); font-size:12.5px; letter-spacing:.1em; white-space:nowrap;
     text-shadow:0 1px 8px rgba(0,0,0,.65); pointer-events:none; }
-  #soundBtn { position:fixed; right:16px; bottom:16px; z-index:5; background:rgba(255,255,255,.16);
-    color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:8px 16px;
+  #soundBtn { position:fixed; right:max(16px, env(safe-area-inset-right)); bottom:max(16px, env(safe-area-inset-bottom)); z-index:5; background:rgba(255,255,255,.16);
+    color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:12px 20px; min-height:44px; min-width:44px; box-sizing:border-box;
     font-size:13px; letter-spacing:.06em; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); cursor:pointer; }
 </style>
 </head>
@@ -121,6 +126,12 @@
       c.hx = x0 + i * (D + gap);
       c.hy = homeY;
       if (!c.moved) { c.cx = c.tx = c.hx; c.cy = c.ty = c.hy; }
+      else {
+        c.tx = Math.max(R, Math.min(W - R, c.tx));
+        c.ty = Math.max(R, Math.min(H - R - 30, c.ty));
+        c.cx = Math.max(R, Math.min(W - R, c.cx));
+        c.cy = Math.max(R, Math.min(H - R - 30, c.cy));
+      }
     }
     for (var j = 0; j < 6; j++) {
       labels[j].style.width = D + 'px';
@@ -307,7 +318,8 @@
   function move(e, req) {
     if (dragging < 0) return;
     var c = circles[dragging];
-    c.tx = e.clientX - dragDX; c.ty = e.clientY - dragDY;
+    c.tx = Math.max(R, Math.min(W - R, e.clientX - dragDX));
+    c.ty = Math.max(R, Math.min(H - R - 30, e.clientY - dragDY));
     req(); e.preventDefault();
   }
   function up(req) {
