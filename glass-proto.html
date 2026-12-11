@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liquid Glass 試作 — Walter Purple</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#0b0620;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  #gl { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  #panelText { position:fixed; left:0; top:0; width:340px; height:210px; margin-left:-170px; margin-top:-105px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    color:#fff; text-align:center; pointer-events:none; text-shadow:0 1px 10px rgba(20,8,50,.45); }
+  #panelText .t1 { font-size:22px; font-weight:600; letter-spacing:.14em; }
+  #panelText .t2 { font-size:13px; opacity:.92; letter-spacing:.06em; line-height:1.7; }
+  #hint { position:fixed; left:50%; bottom:22px; transform:translateX(-50%);
+    color:rgba(255,255,255,.85); font-size:12.5px; letter-spacing:.08em; white-space:nowrap;
+    text-shadow:0 1px 8px rgba(0,0,0,.6); pointer-events:none; }
+  #fallback { position:fixed; left:50%; top:50%; width:340px; height:210px; margin-left:-170px; margin-top:-105px;
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    color:#fff; text-align:center; border-radius:32px;
+    background:rgba(255,255,255,.14); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.35); }
+  #fallback .t1 { font-size:22px; font-weight:600; letter-spacing:.14em; }
+  #fallback .t2 { font-size:13px; opacity:.92; line-height:1.7; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="panelText">
+  <div class="t1">Liquid Glass</div>
+  <div class="t2">本物の屈折の試作です<br>ドラッグしてみてください</div>
+</div>
+<div id="fallback">
+  <div class="t1">Liquid Glass</div>
+  <div class="t2">この端末ではCSSガラスで表示しています</div>
+</div>
+<div id="hint">ガラスをドラッグ ／ ダブルタップで中央へ戻ります</div>
+
+<script>
+(function () {
+  var canvas = document.getElementById('gl');
+  var panelText = document.getElementById('panelText');
+  var gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  if (!gl) {
+    document.getElementById('fallback').style.display = 'flex';
+    panelText.style.display = 'none';
+    return;
+  }
+
+  var vsrc = '#version 300 es\n' +
+    'layout(location=0) in vec2 aPos;\n' +
+    'void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }';
+
+  var fsrc = '#version 300 es\n' +
+    'precision highp float;\n' +
+    'uniform sampler2D uTex;\n' +
+    'uniform vec2 uRes;\n' +
+    'uniform vec2 uImg;\n' +
+    'uniform vec2 uCenter;\n' +
+    'uniform vec2 uSize;\n' +
+    'uniform float uRadius;\n' +
+    'uniform float uBoost;\n' +
+    'out vec4 fragColor;\n' +
+    'vec2 coverUV(vec2 px){\n' +
+    '  float sa = uRes.x / uRes.y;\n' +
+    '  float ia = uImg.x / uImg.y;\n' +
+    '  vec2 uv = px / uRes;\n' +
+    '  if (sa > ia) { float s = ia / sa; uv.y = uv.y * s + (1.0 - s) * 0.5; }\n' +
+    '  else { float s = sa / ia; uv.x = uv.x * s + (1.0 - s) * 0.5; }\n' +
+    '  return uv;\n' +
+    '}\n' +
+    'float sdRoundBox(vec2 p, vec2 b, float r){\n' +
+    '  vec2 q = abs(p) - b + r;\n' +
+    '  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;\n' +
+    '}\n' +
+    'void main(){\n' +
+    '  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);\n' +
+    '  vec2 c = uCenter;\n' +
+    '  vec2 half_ = uSize * 0.5;\n' +
+    '  vec2 p = px - c;\n' +
+    '  float d = sdRoundBox(p, half_, uRadius);\n' +
+    '  vec2 uv = coverUV(px);\n' +
+    '  vec3 col;\n' +
+    '  if (d < 2.0) {\n' +
+    '    float e = 1.5;\n' +
+    '    float dx = sdRoundBox(p + vec2(e, 0.0), half_, uRadius) - sdRoundBox(p - vec2(e, 0.0), half_, uRadius);\n' +
+    '    float dy = sdRoundBox(p + vec2(0.0, e), half_, uRadius) - sdRoundBox(p - vec2(0.0, e), half_, uRadius);\n' +
+    '    vec2 grad = normalize(vec2(dx, dy) + vec2(1e-5));\n' +
+    '    float bevel = 46.0;\n' +
+    '    float t = clamp(-d / bevel, 0.0, 1.0);\n' +
+    '    float rim = pow(1.0 - t, 2.0);\n' +
+    '    vec2 off = -grad * rim * (26.0 + uBoost * 30.0);\n' +
+    '    vec2 inner = c + p * 0.965;\n' +
+    '    vec2 spx = inner + off;\n' +
+    '    vec2 suv = coverUV(spx);\n' +
+    '    vec2 suvR = coverUV(spx + off * 0.10);\n' +
+    '    vec2 suvB = coverUV(spx - off * 0.10);\n' +
+    '    col = vec3(texture(uTex, suvR).r, texture(uTex, suv).g, texture(uTex, suvB).b);\n' +
+    '    col = mix(col, vec3(0.93, 0.90, 1.0), 0.10);\n' +
+    '    float spec = pow(clamp(grad.y * -0.5 + 0.5, 0.0, 1.0), 3.0) * rim * 0.35;\n' +
+    '    col += spec;\n' +
+    '    float aa = smoothstep(2.0, -1.0, d);\n' +
+    '    vec3 bg = texture(uTex, uv).rgb;\n' +
+    '    col = mix(bg, col, aa);\n' +
+    '  } else {\n' +
+    '    col = texture(uTex, uv).rgb;\n' +
+    '  }\n' +
+    '  fragColor = vec4(col, 1.0);\n' +
+    '}';
+
+  function compile(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); }
+    return s;
+  }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsrc));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  var vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  var uRes = gl.getUniformLocation(prog, 'uRes');
+  var uImg = gl.getUniformLocation(prog, 'uImg');
+  var uCenter = gl.getUniformLocation(prog, 'uCenter');
+  var uSize = gl.getUniformLocation(prog, 'uSize');
+  var uRadius = gl.getUniformLocation(prog, 'uRadius');
+  var uBoost = gl.getUniformLocation(prog, 'uBoost');
+
+  var tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([11, 6, 32, 255]));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+  var imgW = 1, imgH = 1;
+  var img = new Image();
+  img.onload = function () {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    imgW = img.naturalWidth; imgH = img.naturalHeight;
+    requestRender();
+  };
+  img.src = 'glass_bg.jpg';
+
+  var W = 0, H = 0, DPR = 1;
+  var PW = 340, PH = 210;
+  var cx = 0, cy = 0, tx = 0, ty = 0;
+  var dragging = false, dragDX = 0, dragDY = 0;
+  var boost = 0, boostT = 0;
+  var raf = 0;
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (cx === 0 && cy === 0) { cx = tx = W / 2; cy = ty = H / 2; }
+    requestRender();
+  }
+  window.addEventListener('resize', resize);
+
+  function render() {
+    raf = 0;
+    cx += (tx - cx) * 0.22;
+    cy += (ty - cy) * 0.22;
+    boost += (boostT - boost) * 0.12;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform2f(uImg, imgW, imgH);
+    gl.uniform2f(uCenter, cx * DPR, cy * DPR);
+    gl.uniform2f(uSize, PW * DPR, PH * DPR);
+    gl.uniform1f(uRadius, 34 * DPR);
+    gl.uniform1f(uBoost, boost);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    panelText.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+    var moving = Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4 || Math.abs(boostT - boost) > 0.01;
+    if (moving || dragging) requestRender();
+  }
+  function requestRender() { if (!raf) raf = requestAnimationFrame(render); }
+
+  function inside(x, y) { return Math.abs(x - cx) <= PW / 2 && Math.abs(y - cy) <= PH / 2; }
+  canvas.addEventListener('pointerdown', function (e) {
+    if (inside(e.clientX, e.clientY)) {
+      dragging = true; dragDX = e.clientX - tx; dragDY = e.clientY - ty; boostT = 1;
+      requestRender(); e.preventDefault();
+    }
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    tx = e.clientX - dragDX; ty = e.clientY - dragDY;
+    requestRender(); e.preventDefault();
+  }, { passive: false });
+  window.addEventListener('pointerup', function () { dragging = false; boostT = 0; requestRender(); });
+  canvas.addEventListener('dblclick', function () { tx = W / 2; ty = H / 2; requestRender(); });
+
+  resize();
+  requestRender();
+})();
+</script>
+</body>
+</html>
