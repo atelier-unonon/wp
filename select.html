@@ -220,16 +220,15 @@
     if (!live || spinning) return;
     if (e.target.closest('.ms-replay')) return;
     drag = { x: e.clientX, a: angle, moved: 0 };
-    stage.setPointerCapture(e.pointerId);
   });
-  stage.addEventListener('pointermove', e => {
+  window.addEventListener('pointermove', e => {
     if (!drag) return;
     const dx = e.clientX - drag.x;
     drag.moved = Math.max(drag.moved, Math.abs(dx));
     angle = drag.a + dx / stage.clientWidth * 200;
     layout(angle, 1, 0.8);
   });
-  stage.addEventListener('pointerup', e => {
+  window.addEventListener('pointerup', () => {
     if (!drag) return;
     const wasDrag = drag.moved > 6;
     drag = null;
@@ -239,6 +238,7 @@
       snap();
     }
   });
+  window.addEventListener('pointercancel', () => { drag = null; });
   stage.addEventListener('click', e => {
     if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
   }, true);
