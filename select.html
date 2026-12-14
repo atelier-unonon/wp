@@ -261,10 +261,11 @@
   const monsel = document.getElementById('monsel');
   function fitMonsel() {
     const W = stage.clientWidth;
-    let size = W * 0.125;
+    const target = W * 0.332;
+    let size = 100;
     monsel.style.fontSize = size + 'px';
     const w = monsel.scrollWidth;
-    if (w > W * 0.70) { size = size * (W * 0.70) / w; monsel.style.fontSize = size + 'px'; }
+    if (w > 0) { size = Math.max(10, size * target / w); monsel.style.fontSize = size + 'px'; }
   }
   fitMonsel();
   window.addEventListener('resize', fitMonsel);
