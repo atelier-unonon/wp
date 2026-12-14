@@ -39,7 +39,7 @@
   .ms-titlebox .ms-ttl { font-size: clamp(11px, 3.2vw, 16px); font-weight: 800; line-height: 1.5; }
   .ms-titlebox .ms-idx { font-size: clamp(9px, 2.4vw, 11px); font-weight: 700; margin-top: 4px; letter-spacing: .1em; }
   .ms-cards { position: absolute; inset: 0; z-index: 2; perspective: 900px; }
-  .ms-card {
+  .ms-card { cursor: pointer; -webkit-touch-callout: none; -webkit-user-drag: none;
     position: absolute; width: clamp(86px, 30%, 152px); aspect-ratio: 16/9;
     transform: translate(-50%,-50%); opacity: 0; overflow: hidden;
     border: 2px solid rgba(20,20,20,.85); border-radius: 10px;
@@ -117,21 +117,19 @@
   const titlebox = document.getElementById('titlebox');
   const hint = document.getElementById('hint'), replay = document.getElementById('replay');
   const cards = VIDEOS.map((v, i) => {
-    const a = document.createElement('a');
+    const a = document.createElement('div');
     a.className = 'ms-card';
-    a.href = 'https://youtu.be/' + v.id;
-    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.dataset.url = 'https://youtu.be/' + v.id;
     const img = document.createElement('img');
     img.draggable = false;
-    img.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
+    img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
     img.alt = v.t;
-    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; };
     a.appendChild(img);
     wrap.appendChild(a);
     return a;
   });
 
-  let angle = 0, spinning = false, live = false, selIdx = -1, suppressClick = false, pressedCard = null;
+  let angle = 0, spinning = false, live = false, selIdx = -1, pressedCard = null;
 
   function norm(d) { return ((d % 360) + 360) % 360; }
   function selectedIndex(a) {
@@ -212,42 +210,40 @@
     }, 620);
   }
   replay.addEventListener('click', spin);
+  stage.addEventListener('contextmenu', e => { e.preventDefault(); });
 
   let drag = null;
-  function pressStart(x, target) {
+  function pressStart(x, y, target) {
     if (!live || spinning) return;
     if (target.closest('.ms-replay')) return;
-    drag = { x: x };
-    dpush('押した x=' + Math.round(x) + ' live=' + live);
+    drag = { x: x, y: y, card: target.closest('ms-card') };
     const card = target.closest('.ms-card');
     if (card) { pressedCard = card; card.style.opacity = 1; }
   }
-  function pressEnd(x) {
+  function pressEnd(x, y) {
     if (pressedCard) { pressedCard.style.opacity = 0.8; pressedCard = null; }
     if (!drag) return;
-    const dx = x - drag.x;
-    dpush('離した dx=' + Math.round(dx));
+    const dx = x - drag.x, dy = y - drag.y, card = drag.card;
+    dpush('離した dx=' + Math.round(dx) + ' dy=' + Math.round(dy));
     drag = null;
     if (Math.abs(dx) > 40) {
-      suppressClick = true;
-      setTimeout(() => { suppressClick = false; }, 400);
       const steps = Math.min(4, Math.max(1, Math.round(Math.abs(dx) / 60)));
       dpush('スワイプ ' + steps + '枚');
       snapTo(angle + (dx < 0 ? -1 : 1) * steps * STEP);
+    } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && card) {
+      dpush('タップ→開く');
+      window.open(card.dataset.url, '_blank', 'noopener');
     }
   }
   function pressCancel() {
     if (pressedCard) { pressedCard.style.opacity = 0.8; pressedCard = null; }
     drag = null;
   }
-  stage.addEventListener('touchstart', e => { pressStart(e.touches[0].clientX, e.target); }, { passive: true });
-  window.addEventListener('touchend', e => { if (drag) pressEnd(e.changedTouches[0].clientX); });
+  stage.addEventListener('touchstart', e => { pressStart(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
+  window.addEventListener('touchend', e => { if (drag) pressEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY); });
   window.addEventListener('touchcancel', pressCancel);
-  stage.addEventListener('mousedown', e => { pressStart(e.clientX, e.target); });
-  window.addEventListener('mouseup', e => { if (drag) pressEnd(e.clientX); });
-  stage.addEventListener('click', e => {
-    if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
-  }, true);
+  stage.addEventListener('mousedown', e => { pressStart(e.clientX, e.clientY, e.target); });
+  window.addEventListener('mouseup', e => { if (drag) pressEnd(e.clientX, e.clientY); });
   function snapTo(raw) {
     const s = selectedIndex(raw);
     let target = SEL - s * STEP;
