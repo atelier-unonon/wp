@@ -206,43 +206,39 @@
   replay.addEventListener('click', spin);
 
   let drag = null;
-  function dragStart(x, target) {
+  function pressStart(x, target) {
     if (!live || spinning) return;
     if (target.closest('.ms-replay')) return;
-    drag = { x: x, a: angle, moved: 0 };
+    drag = { x: x };
     const card = target.closest('.ms-card');
     if (card) { pressedCard = card; card.style.opacity = 1; }
   }
-  function dragMove(x) {
-    if (!drag) return;
-    const dx = x - drag.x;
-    drag.moved = Math.max(drag.moved, Math.abs(dx));
-    angle = drag.a + dx / stage.clientWidth * 200;
-    layout(angle, 1, 0.8);
-  }
-  function endDrag() {
+  function pressEnd(x) {
     if (pressedCard) { pressedCard.style.opacity = 0.8; pressedCard = null; }
     if (!drag) return;
-    const wasDrag = drag.moved > 6;
+    const dx = x - drag.x;
     drag = null;
-    if (wasDrag) {
+    if (Math.abs(dx) > 40) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 400);
-      snap();
+      const steps = Math.min(4, Math.max(1, Math.round(Math.abs(dx) / 60)));
+      snapTo(angle + (dx < 0 ? -1 : 1) * steps * STEP);
     }
   }
-  stage.addEventListener('touchstart', e => { dragStart(e.touches[0].clientX, e.target); }, { passive: true });
-  window.addEventListener('touchmove', e => { if (drag) { e.preventDefault(); dragMove(e.touches[0].clientX); } }, { passive: false });
-  window.addEventListener('touchend', endDrag);
-  window.addEventListener('touchcancel', endDrag);
-  stage.addEventListener('mousedown', e => { dragStart(e.clientX, e.target); });
-  window.addEventListener('mousemove', e => { dragMove(e.clientX); });
-  window.addEventListener('mouseup', endDrag);
+  function pressCancel() {
+    if (pressedCard) { pressedCard.style.opacity = 0.8; pressedCard = null; }
+    drag = null;
+  }
+  stage.addEventListener('touchstart', e => { pressStart(e.touches[0].clientX, e.target); }, { passive: true });
+  window.addEventListener('touchend', e => { if (drag) pressEnd(e.changedTouches[0].clientX); });
+  window.addEventListener('touchcancel', pressCancel);
+  stage.addEventListener('mousedown', e => { pressStart(e.clientX, e.target); });
+  window.addEventListener('mouseup', e => { if (drag) pressEnd(e.clientX); });
   stage.addEventListener('click', e => {
     if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
   }, true);
-  function snap() {
-    const s = selectedIndex(angle);
+  function snapTo(raw) {
+    const s = selectedIndex(raw);
     let target = SEL - s * STEP;
     while (target - angle > 180) target += 360;
     while (target - angle < -180) target -= 360;
