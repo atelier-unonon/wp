@@ -176,9 +176,9 @@
 
   const dbg = document.getElementById('dbg');
   const dlog = [];
-  window.onerror = function (m) { dlog.push('ERR: ' + m); dbg.textContent = dlog.slice(-6).join('\n'); };
-  const _os = window.__spin = null;
-  function spin() { dlog.push('spin開始'); dbg.textContent = dlog.slice(-6).join('\n');
+  function dpush(m) { dlog.push(m); dbg.textContent = dlog.slice(-6).join('\n'); }
+  window.onerror = function (m) { dpush('ERR: ' + m); };
+  function spin() { dpush('spin開始');
     if (spinning) return;
     spinning = true; live = false;
     stage.classList.remove('live');
@@ -203,52 +203,53 @@
       stage.classList.add('live');
       hint.classList.add('show'); replay.classList.add('show');
       layout(angle, 1, 0.8);
-      dlog.push('spin終了 live化 angle=' + Math.round(angle)); dbg.textContent = dlog.slice(-6).join('\n');
+      if (titlebox.animate) {
+        titlebox.animate(
+          [{ transform: 'translateY(55%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+          { duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)' }
+        );
+      }
     }, 620);
   }
   replay.addEventListener('click', spin);
 
   let drag = null;
-  function dragStart(x, target) {
+  function pressStart(x, target) {
     if (!live || spinning) return;
     if (target.closest('.ms-replay')) return;
-    drag = { x: x, a: angle, moved: 0 };
-    dlog.push('drag開始 x=' + Math.round(x) + ' W=' + stage.clientWidth + ' live=' + live); dbg.textContent = dlog.slice(-6).join('\n');
+    drag = { x: x };
+    dpush('押した x=' + Math.round(x) + ' live=' + live);
     const card = target.closest('.ms-card');
     if (card) { pressedCard = card; card.style.opacity = 1; }
   }
-  function dragMove(x) {
-    if (!drag) return;
-    const dx = x - drag.x;
-    drag.moved = Math.max(drag.moved, Math.abs(dx));
-    angle = drag.a + dx / stage.clientWidth * 200;
-    layout(angle, 1, 0.8);
-    dlog.push('move dx=' + Math.round(dx) + ' angle=' + Math.round(angle)); dbg.textContent = dlog.slice(-6).join('\n');
-  }
-  function endDrag() {
+  function pressEnd(x) {
     if (pressedCard) { pressedCard.style.opacity = 0.8; pressedCard = null; }
     if (!drag) return;
-    const wasDrag = drag.moved > 6;
+    const dx = x - drag.x;
+    dpush('離した dx=' + Math.round(dx));
     drag = null;
-    dlog.push('drag終了 moved=' + Math.round(drag ? drag.moved : -1)); dbg.textContent = dlog.slice(-6).join('\n');
-    if (wasDrag) {
+    if (Math.abs(dx) > 40) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 400);
-      snap();
+      const steps = Math.min(4, Math.max(1, Math.round(Math.abs(dx) / 60)));
+      dpush('スワイプ ' + steps + '枚');
+      snapTo(angle + (dx < 0 ? -1 : 1) * steps * STEP);
     }
   }
-  stage.addEventListener('touchstart', e => { dragStart(e.touches[0].clientX, e.target); }, { passive: true });
-  window.addEventListener('touchmove', e => { if (drag) { e.preventDefault(); dragMove(e.touches[0].clientX); } }, { passive: false });
-  window.addEventListener('touchend', endDrag);
-  window.addEventListener('touchcancel', endDrag);
-  stage.addEventListener('mousedown', e => { dragStart(e.clientX, e.target); });
-  window.addEventListener('mousemove', e => { dragMove(e.clientX); });
-  window.addEventListener('mouseup', endDrag);
+  function pressCancel() {
+    if (pressedCard) { pressedCard.style.opacity = 0.8; pressedCard = null; }
+    drag = null;
+  }
+  stage.addEventListener('touchstart', e => { pressStart(e.touches[0].clientX, e.target); }, { passive: true });
+  window.addEventListener('touchend', e => { if (drag) pressEnd(e.changedTouches[0].clientX); });
+  window.addEventListener('touchcancel', pressCancel);
+  stage.addEventListener('mousedown', e => { pressStart(e.clientX, e.target); });
+  window.addEventListener('mouseup', e => { if (drag) pressEnd(e.clientX); });
   stage.addEventListener('click', e => {
     if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
   }, true);
-  function snap() {
-    const s = selectedIndex(angle);
+  function snapTo(raw) {
+    const s = selectedIndex(raw);
     let target = SEL - s * STEP;
     while (target - angle > 180) target += 360;
     while (target - angle < -180) target -= 360;
