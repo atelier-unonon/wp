@@ -10,10 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <style>
-  .ms-wrap { max-width: 430px; margin: 0 auto; }
+  body { background: #fac100; display: flex; flex-direction: column; min-height: 100dvh; }
+  body:before { display: none; }
+  main { flex: 1; display: flex; max-width: none; margin: 0; padding: 0; width: 100%; }
+  footer { display: none; }
+  .ms-wrap { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
   .ms-stage {
-    position: relative; width: 100%; aspect-ratio: 560/813;
-    overflow: hidden; border-radius: 18px; background: #fac100;
+    position: relative; width: min(100%, (100dvh - 60px) * 0.6887); aspect-ratio: 560/813;
+    overflow: hidden; border-radius: 0; background: #fac100;
     font-family: sans-serif; user-select: none; -webkit-user-select: none;
     touch-action: pan-y;
   }
@@ -61,14 +65,15 @@
     opacity: 0; transition: opacity .8s;
   }
   .ms-hint.show { opacity: 1; }
+  @media (max-width: 640px) {
+    .ms-stage { width: min(100%, (100dvh - 96px) * 0.6887); }
+  }
 </style>
 </head>
 <body>
 <div class="topbar"><a href="index.html">HOME</a><a href="profile.html">PROFILE</a><a href="order.html">ORDER</a><a href="price.html">PRICE</a><a href="blog.html">BLOG</a><a href="podcast.html">PODCAST</a><a href="voice.html">VOICE</a><a href="music.html">MUSIC</a>
 <a href="glass-proto2.html">6. Words</a><a href="fashion.html">FASHION</a><a href="select.html">SELECT</a></div>
-<div class="band"><h1>SELECT</h1></div>
 <main>
-<p style="text-align:center;font-size:14px;line-height:1.9;margin:4px 0 22px">もんのおすすめMV、新しい順に9本。<br>カードはドラッグで入れ替わり、タップで押さえると色が濃くなり、離すと動画が開きます。</p>
 <div class="ms-wrap">
 <div class="ms-stage" id="stage">
   <img class="ms-layer ms-bgimg" src="select_bg.jpg" alt="">
