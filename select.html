@@ -6,6 +6,9 @@
 <title>SELECT | Walter Purple</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <style>
   .ms-wrap { max-width: 430px; margin: 0 auto; }
   .ms-stage {
@@ -17,17 +20,16 @@
   .ms-stage img.ms-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ms-bgimg { z-index: 0; }
   .ms-monsel {
-    position: absolute; left: 3.5%; top: 31%; z-index: 1;
-    transform: translateY(-50%) scaleY(1.55); transform-origin: left center;
-    color: #fff; font-family: 'Arial Narrow', 'Hiragino Kaku Gothic ProN', sans-serif;
-    font-weight: 800; letter-spacing: .16em; white-space: nowrap;
-    font-size: clamp(13px, 4.4vw, 23px);
+    position: absolute; left: 3%; top: 31%; z-index: 1;
+    transform: translateY(-50%);
+    color: #fff; font-family: 'Anton', 'Oswald', sans-serif;
+    font-weight: 400; letter-spacing: .03em; white-space: nowrap;
+    font-size: 26px; line-height: 1;
   }
   .ms-titlebox {
-    position: absolute; left: 3.5%; top: 36.5%; width: 22.5%; z-index: 1;
-    color: #111; opacity: 0; transition: opacity .6s;
+    position: absolute; left: 3%; bottom: 72.3%; width: 31%; z-index: 1;
+    color: #111;
   }
-  .ms-titlebox.show { opacity: 1; }
   .ms-titlebox .ms-cap { font-size: clamp(8px, 2.2vw, 10px); font-weight: 700; letter-spacing: .22em; margin-bottom: 4px; }
   .ms-titlebox .ms-ttl { font-size: clamp(11px, 3.2vw, 16px); font-weight: 800; line-height: 1.5; }
   .ms-titlebox .ms-idx { font-size: clamp(9px, 2.4vw, 11px); font-weight: 700; margin-top: 4px; letter-spacing: .1em; }
@@ -70,7 +72,7 @@
 <div class="ms-wrap">
 <div class="ms-stage" id="stage">
   <img class="ms-layer ms-bgimg" src="select_bg.jpg" alt="">
-  <div class="ms-monsel">MON SELECT</div>
+  <div class="ms-monsel" id="monsel">MON SELECT</div>
   <div class="ms-titlebox" id="titlebox">
     <div class="ms-cap">いまのカード</div>
     <div class="ms-ttl" id="ttl"></div>
@@ -149,6 +151,12 @@
       cards.forEach((c, i) => c.classList.toggle('sel', i === s));
       ttl.textContent = VIDEOS[s].t;
       idxEl.textContent = (s + 1) + ' / ' + N;
+      if (live && !spinning && titlebox.animate) {
+        titlebox.animate(
+          [{ transform: 'translateY(55%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+          { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }
+        );
+      }
     }
   }
   function layout(a, fade, restOpacity) {
@@ -170,7 +178,6 @@
     if (spinning) return;
     spinning = true; live = false;
     stage.classList.remove('live');
-    titlebox.classList.remove('show');
     hint.classList.remove('show'); replay.classList.remove('show');
     cards.forEach(c => { c.style.transition = 'none'; });
     const dur = 3400, t0 = performance.now(), a0 = angle;
@@ -190,9 +197,14 @@
     setTimeout(() => {
       spinning = false; live = true;
       stage.classList.add('live');
-      titlebox.classList.add('show');
       hint.classList.add('show'); replay.classList.add('show');
       layout(angle, 1, 0.8);
+      if (titlebox.animate) {
+        titlebox.animate(
+          [{ transform: 'translateY(55%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+          { duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)' }
+        );
+      }
     }, 620);
   }
   replay.addEventListener('click', spin);
@@ -239,6 +251,18 @@
     }
     requestAnimationFrame(frame);
   }
+
+  const monsel = document.getElementById('monsel');
+  function fitMonsel() {
+    const target = stage.clientWidth * 0.345;
+    let size = 40;
+    monsel.style.fontSize = size + 'px';
+    const w = monsel.scrollWidth;
+    if (w > 0) { size = Math.max(10, size * target / w); monsel.style.fontSize = size + 'px'; }
+  }
+  fitMonsel();
+  window.addEventListener('resize', fitMonsel);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMonsel);
 
   layout(0, 0, null);
   setTimeout(spin, 500);
