@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SELECT | Walter Purple</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+<style>
+  .ms-wrap { max-width: 430px; margin: 0 auto; }
+  .ms-stage {
+    position: relative; width: 100%; aspect-ratio: 560/813;
+    overflow: hidden; border-radius: 18px; background: #fac100;
+    font-family: sans-serif; user-select: none; -webkit-user-select: none;
+    touch-action: pan-y;
+  }
+  .ms-stage img.ms-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ms-bgimg { z-index: 0; }
+  .ms-monsel {
+    position: absolute; left: 3.5%; top: 31%; z-index: 1;
+    transform: translateY(-50%) scaleY(1.55); transform-origin: left center;
+    color: #fff; font-family: 'Arial Narrow', 'Hiragino Kaku Gothic ProN', sans-serif;
+    font-weight: 800; letter-spacing: .16em; white-space: nowrap;
+    font-size: clamp(13px, 4.4vw, 23px);
+  }
+  .ms-titlebox {
+    position: absolute; left: 3.5%; top: 36.5%; width: 22.5%; z-index: 1;
+    color: #111; opacity: 0; transition: opacity .6s;
+  }
+  .ms-titlebox.show { opacity: 1; }
+  .ms-titlebox .ms-cap { font-size: clamp(8px, 2.2vw, 10px); font-weight: 700; letter-spacing: .22em; margin-bottom: 4px; }
+  .ms-titlebox .ms-ttl { font-size: clamp(11px, 3.2vw, 16px); font-weight: 800; line-height: 1.5; }
+  .ms-titlebox .ms-idx { font-size: clamp(9px, 2.4vw, 11px); font-weight: 700; margin-top: 4px; letter-spacing: .1em; }
+  .ms-cards { position: absolute; inset: 0; z-index: 2; perspective: 900px; }
+  .ms-card {
+    position: absolute; width: clamp(86px, 30%, 152px); aspect-ratio: 16/9;
+    transform: translate(-50%,-50%); opacity: 0; overflow: hidden;
+    border: 2px solid rgba(20,20,20,.85); border-radius: 10px;
+    text-decoration: none; pointer-events: none; display: block;
+    background: #000; box-shadow: 0 8px 22px rgba(0,0,0,.35);
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+  .ms-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ms-card.sel { border-color: #e8c97a; box-shadow: 0 0 18px rgba(232,201,122,.95), 0 10px 24px rgba(0,0,0,.45); }
+  .ms-stage.live .ms-card { pointer-events: auto; cursor: pointer; }
+  .ms-mon { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .ms-mon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ms-mon img.closed { opacity: 0; }
+  .ms-replay {
+    position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+    z-index: 10; background: #111; color: #fff; border: 1.5px solid #e8c97a;
+    border-radius: 999px; padding: 9px 20px; font-size: 13px; font-weight: 700;
+    letter-spacing: .08em; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s;
+  }
+  .ms-replay.show { opacity: 1; pointer-events: auto; }
+  .ms-hint {
+    position: absolute; bottom: 14px; left: 3.5%; z-index: 10;
+    font-size: 10px; font-weight: 700; letter-spacing: .14em; color: rgba(60,40,0,.8);
+    opacity: 0; transition: opacity .8s;
+  }
+  .ms-hint.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">HOME</a><a href="profile.html">PROFILE</a><a href="order.html">ORDER</a><a href="price.html">PRICE</a><a href="blog.html">BLOG</a><a href="podcast.html">PODCAST</a><a href="voice.html">VOICE</a><a href="music.html">MUSIC</a>
+<a href="glass-proto2.html">6. Words</a><a href="fashion.html">FASHION</a><a href="select.html">SELECT</a></div>
+<div class="band"><h1>SELECT</h1></div>
+<main>
+<p style="text-align:center;font-size:14px;line-height:1.9;margin:4px 0 22px">もんのおすすめMV、新しい順に9本。<br>カードはドラッグで入れ替わり、タップで押さえると色が濃くなり、離すと動画が開きます。</p>
+<div class="ms-wrap">
+<div class="ms-stage" id="stage">
+  <img class="ms-layer ms-bgimg" src="select_bg.jpg" alt="">
+  <div class="ms-monsel">MON SELECT</div>
+  <div class="ms-titlebox" id="titlebox">
+    <div class="ms-cap">いまのカード</div>
+    <div class="ms-ttl" id="ttl"></div>
+    <div class="ms-idx" id="idx"></div>
+  </div>
+  <div class="ms-cards" id="cards"></div>
+  <div class="ms-mon">
+    <img src="select_mon_open.webp" alt="もん">
+    <img class="closed" id="closedImg" src="select_mon_closed.webp" alt="">
+  </div>
+  <div class="ms-hint" id="hint">ドラッグで入れ替わります</div>
+  <button class="ms-replay" id="replay">もう一度回す</button>
+</div>
+</div>
+</main>
+<footer>Walter Purple<br>369の世を、歌とことばで</footer>
+<script>
+  const VIDEOS = [
+    { id: '0bMHD0sA0kY', t: 'ただ恩には恩を・・・' },
+    { id: 'bg9d3V7xKFA', t: 'パープルVSもん' },
+    { id: 'IG0yjtAP7so', t: 'あいつ' },
+    { id: '7_gLAZ4BK3M', t: 'bang bang bang／七転び八起き' },
+    { id: 'IapkSCIT2ZY', t: 'bang bang bang' },
+    { id: 'VBHVKBtnO3s', t: 'スンズロー！' },
+    { id: 'pVNIFRMfjJs', t: 'ミロクの日まで' },
+    { id: 'wRBoBzoDfmE', t: '宇宙即我！我即宇宙！' },
+    { id: 'PjlM7dmXTes', t: 'Final Love Ballad' }
+  ];
+  const N = VIDEOS.length, STEP = 360 / N, SEL = 48;
+  const stage = document.getElementById('stage');
+  const wrap = document.getElementById('cards');
+  const ttl = document.getElementById('ttl'), idxEl = document.getElementById('idx');
+  const titlebox = document.getElementById('titlebox');
+  const hint = document.getElementById('hint'), replay = document.getElementById('replay');
+  const cards = VIDEOS.map((v, i) => {
+    const a = document.createElement('a');
+    a.className = 'ms-card';
+    a.href = 'https://youtu.be/' + v.id;
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const img = document.createElement('img');
+    img.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
+    img.alt = v.t;
+    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; };
+    a.appendChild(img);
+    wrap.appendChild(a);
+    return a;
+  });
+
+  let angle = 0, spinning = false, live = false, selIdx = -1, suppressClick = false, pressedCard = null;
+  cards.forEach(c => {
+    c.addEventListener('pointerdown', () => {
+      if (!live || spinning) return;
+      pressedCard = c;
+      c.style.opacity = 1;
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev =>
+      c.addEventListener(ev, () => {
+        if (pressedCard === c) { pressedCard = null; c.style.opacity = 0.8; }
+      }));
+  });
+
+  function norm(d) { return ((d % 360) + 360) % 360; }
+  function selectedIndex(a) {
+    let best = 0, bd = 1e9;
+    for (let i = 0; i < N; i++) {
+      const d = Math.abs(norm(a + i * STEP) - SEL);
+      const dd = Math.min(d, 360 - d);
+      if (dd < bd) { bd = dd; best = i; }
+    }
+    return best;
+  }
+  function updateSel() {
+    const s = selectedIndex(angle);
+    if (s !== selIdx) {
+      selIdx = s;
+      cards.forEach((c, i) => c.classList.toggle('sel', i === s));
+      ttl.textContent = VIDEOS[s].t;
+      idxEl.textContent = (s + 1) + ' / ' + N;
+    }
+  }
+  function layout(a, fade, restOpacity) {
+    cards.forEach((c, i) => {
+      const r = (a + i * STEP) * Math.PI / 180;
+      const x = Math.sin(r), depth = Math.cos(r);
+      c.style.left = (50 + x * 44) + '%';
+      c.style.top = (47 + depth * 5) + '%';
+      let sc = 0.68 + 0.32 * ((depth + 1) / 2);
+      if (restOpacity !== null && i === selectedIndex(a)) sc *= 1.14;
+      c.style.transform = 'translate(-50%,-50%) rotateY(' + (-x * 58) + 'deg) scale(' + sc + ')';
+      c.style.opacity = (c === pressedCard && restOpacity !== null) ? 1 : (restOpacity !== null ? restOpacity : fade * (0.25 + 0.4 * ((depth + 1) / 2)));
+      c.style.zIndex = depth > 0 ? 3 : 2;
+    });
+    updateSel();
+  }
+
+  function spin() {
+    if (spinning) return;
+    spinning = true; live = false;
+    stage.classList.remove('live');
+    titlebox.classList.remove('show');
+    hint.classList.remove('show'); replay.classList.remove('show');
+    cards.forEach(c => { c.style.transition = 'none'; });
+    const dur = 3400, t0 = performance.now(), a0 = angle;
+    const total = 1080 + (SEL - norm(a0));
+    function frame(now) {
+      const t = Math.min((now - t0) / dur, 1);
+      const p = 1 - Math.pow(1 - t, 5);
+      const fade = Math.min((now - t0) / 700, 1);
+      angle = a0 + total * p;
+      layout(angle, fade, null);
+      if (t < 1) requestAnimationFrame(frame); else finishSpin();
+    }
+    requestAnimationFrame(frame);
+  }
+  function finishSpin() {
+    cards.forEach(c => { c.style.transition = 'opacity .6s ease'; c.style.opacity = 0.8; });
+    setTimeout(() => {
+      spinning = false; live = true;
+      stage.classList.add('live');
+      titlebox.classList.add('show');
+      hint.classList.add('show'); replay.classList.add('show');
+      layout(angle, 1, 0.8);
+    }, 620);
+  }
+  replay.addEventListener('click', spin);
+
+  let drag = null;
+  stage.addEventListener('pointerdown', e => {
+    if (!live || spinning) return;
+    if (e.target.closest('.ms-replay')) return;
+    drag = { x: e.clientX, a: angle, moved: 0 };
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    drag.moved = Math.max(drag.moved, Math.abs(dx));
+    angle = drag.a + dx / stage.clientWidth * 200;
+    layout(angle, 1, 0.8);
+  });
+  stage.addEventListener('pointerup', e => {
+    if (!drag) return;
+    const wasDrag = drag.moved > 6;
+    drag = null;
+    if (wasDrag) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 50);
+      snap();
+    }
+  });
+  stage.addEventListener('click', e => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  function snap() {
+    const s = selectedIndex(angle);
+    let target = SEL - s * STEP;
+    while (target - angle > 180) target += 360;
+    while (target - angle < -180) target -= 360;
+    const a0 = angle, t0 = performance.now(), dur = 320;
+    function frame(now) {
+      const t = Math.min((now - t0) / dur, 1);
+      const p = 1 - Math.pow(1 - t, 3);
+      angle = a0 + (target - a0) * p;
+      layout(angle, 1, 0.8);
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  layout(0, 0, null);
+  setTimeout(spin, 500);
+
+  const closedImg = document.getElementById('closedImg');
+  function blink() {
+    closedImg.style.opacity = 1;
+    setTimeout(() => { closedImg.style.opacity = 0; }, 130);
+    setTimeout(blink, 2200 + Math.random() * 2400);
+  }
+  setTimeout(blink, 1600);
+</script>
+<script>document.querySelectorAll('a[href^="http"],a[href^="podcast:"]').forEach(function(a){a.target='_blank';a.rel='noopener'})</script>
+</body>
+</html>
