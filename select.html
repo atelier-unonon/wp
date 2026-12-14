@@ -19,7 +19,7 @@
     position: relative; width: min(100%, (100dvh - 60px) * 0.6887); aspect-ratio: 560/813;
     overflow: hidden; border-radius: 0; background: #fac100;
     font-family: sans-serif; user-select: none; -webkit-user-select: none;
-    touch-action: pan-y;
+    touch-action: none;
   }
   .ms-stage img.ms-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ms-bgimg { z-index: 0; }
@@ -228,17 +228,18 @@
     angle = drag.a + dx / stage.clientWidth * 200;
     layout(angle, 1, 0.8);
   });
-  window.addEventListener('pointerup', () => {
+  function endDrag() {
     if (!drag) return;
     const wasDrag = drag.moved > 6;
     drag = null;
     if (wasDrag) {
       suppressClick = true;
-      setTimeout(() => { suppressClick = false; }, 50);
+      setTimeout(() => { suppressClick = false; }, 400);
       snap();
     }
-  });
-  window.addEventListener('pointercancel', () => { drag = null; });
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
   stage.addEventListener('click', e => {
     if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
   }, true);
