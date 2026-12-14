@@ -24,8 +24,9 @@
   .ms-stage img.ms-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ms-bgimg { z-index: 0; }
   .ms-monsel {
-    position: absolute; left: 3%; top: 32%; z-index: 1;
-    transform: translateY(-50%) scaleY(1.5);
+    position: absolute; left: 3%; top: 29.48%; height: 11.08%; z-index: 1;
+    display: flex; align-items: center;
+    transform: scaleY(1.5);
     color: #fff; font-family: 'Anton', 'Oswald', sans-serif;
     font-weight: 400; letter-spacing: .03em; white-space: nowrap;
     font-size: 26px; line-height: 1;
@@ -259,11 +260,11 @@
 
   const monsel = document.getElementById('monsel');
   function fitMonsel() {
-    const target = stage.clientWidth * 0.345;
-    let size = 40;
+    const W = stage.clientWidth;
+    let size = W * 0.125;
     monsel.style.fontSize = size + 'px';
     const w = monsel.scrollWidth;
-    if (w > 0) { size = Math.max(10, size * target / w); monsel.style.fontSize = size + 'px'; }
+    if (w > W * 0.70) { size = size * (W * 0.70) / w; monsel.style.fontSize = size + 'px'; }
   }
   fitMonsel();
   window.addEventListener('resize', fitMonsel);
