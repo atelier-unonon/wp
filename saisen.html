@@ -20,16 +20,13 @@ body{background:#fff}
 .stage{max-width:560px;margin:22px auto 10px;padding:26px 20px 30px;background:#fff;border:1px solid rgba(79,128,169,.25);border-radius:18px;box-shadow:0 10px 30px rgba(58,100,136,.10);text-align:center}
 .stage h2{font-size:17px;letter-spacing:.22em;color:var(--lav-d);margin:0 0 4px}
 .stage .step{font-size:13px;color:#7a8aa0;letter-spacing:.12em;min-height:20px}
-.boxwrap{position:relative;height:190px;margin:10px auto 4px;width:260px}
-.coin{position:absolute;left:50%;top:6px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe9a8,#e8c97a 55%,#c9a24d);border:2px solid #b18f3e;box-shadow:0 3px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-weight:700;color:#7a5c14;font-size:15px;opacity:0;transition:transform .45s ease-in,opacity .15s linear}
+.boxwrap{position:relative;margin:10px auto 4px;width:min(440px,88vw)}
+.boxphoto{width:100%;display:block;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .09s}
+.boxphoto.shake{transform:translateY(2px)}
+.coin{position:absolute;left:50%;top:2%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe9a8,#e8c97a 55%,#c9a24d);border:2px solid #b18f3e;box-shadow:0 3px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-weight:700;color:#7a5c14;font-size:15px;opacity:0;transition:top .45s ease-in,opacity .15s linear;z-index:2}
 .coin.show{opacity:1}
-.coin.drop{transform:translateY(86px)}
+.coin.drop{top:35%}
 .coin.gone{opacity:0}
-.saisenbox{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:210px;height:86px;background:linear-gradient(#a9743f,#8a5a2e);border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.28);transition:transform .09s}
-.saisenbox.shake{transform:translateX(-50%) translateY(2px)}
-.saisenbox:before{content:"";position:absolute;left:10px;right:10px;top:12px;height:10px;background:#5e3c1c;border-radius:5px;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
-.slats{position:absolute;left:14px;right:14px;top:34px;bottom:10px;display:flex;gap:7px}
-.slats i{flex:1;background:rgba(0,0,0,.28);border-radius:3px}
 .actbtn{display:inline-block;margin-top:14px;padding:13px 30px;border:none;border-radius:999px;background:var(--lav);color:#fff;font-size:16px;letter-spacing:.14em;cursor:pointer;box-shadow:0 6px 16px rgba(79,128,169,.35)}
 .actbtn:disabled{opacity:.35;box-shadow:none;cursor:default}
 .ritual{display:flex;justify-content:center;gap:8px;margin-top:16px}
@@ -71,8 +68,8 @@ body{background:#fff}
 <h2>ご参拝</h2>
 <div class="step" id="stepText">一、お賽銭を入れます</div>
 <div class="boxwrap">
+<img class="boxphoto" id="saisenbox" src="saisen_box.jpg" alt="369大明神の賽銭箱 ― 正面にゼロモンの紋">
 <div class="coin" id="coin">5</div>
-<div class="saisenbox" id="saisenbox"><div class="slats"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 <button class="actbtn" id="coinBtn">お賽銭を入れる</button>
 <div class="hands" id="hands" style="visibility:hidden">🙏</div>
