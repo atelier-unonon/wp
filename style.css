@@ -5,7 +5,7 @@
 --glass-shadow:0 14px 34px rgba(43,54,86,.18),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.16)}
 *{box-sizing:border-box}
 body{margin:0;background:#aebfd4;color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.9}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(126,166,214,.34),rgba(180,152,214,.30) 55%,rgba(240,203,220,.30)),url("hero_wp.jpg") center 18%/cover no-repeat}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(126,166,214,.34),rgba(180,152,214,.30) 55%,rgba(240,203,220,.30)),url("wp_wallpaper.jpg") center 18%/cover no-repeat}
 a{color:#38648c}
 .topbar{position:sticky;top:0;z-index:20;text-align:center;padding:14px 8px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.34));-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);border-bottom:1px solid var(--glass-line);box-shadow:0 8px 24px rgba(43,54,86,.12)}
 .topbar a{margin:0 14px;text-decoration:none;color:#5d6d7c;font-size:13px;letter-spacing:.22em;font-family:Georgia,serif}
