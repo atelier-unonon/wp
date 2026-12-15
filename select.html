@@ -208,7 +208,7 @@
   function pressStart(x, y, target) {
     if (!live || spinning) return;
     if (target.closest('.ms-replay')) return;
-    drag = { x: x, y: y, card: target.closest('ms-card') };
+    drag = { x: x, y: y, card: target.closest('.ms-card') };
     const card = target.closest('.ms-card');
     if (card) { pressedCard = card; card.style.opacity = 1; }
   }
