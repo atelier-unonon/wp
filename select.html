@@ -73,7 +73,7 @@
 </head>
 <body>
 <div class="topbar"><a href="index.html">HOME</a><a href="profile.html">PROFILE</a><a href="order.html">ORDER</a><a href="price.html">PRICE</a><a href="blog.html">BLOG</a><a href="podcast.html">PODCAST</a><a href="voice.html">VOICE</a><a href="music.html">MUSIC</a>
-<a href="glass-proto2.html">6. Words</a><a href="fashion.html">FASHION</a><a href="select.html">SELECT</a></div>
+<a href="glass-proto2.html">6. Words</a><a href="fashion.html">FASHION</a><a href="select.html">SELECT</a><a href="saisen.html">369DAIMYOJIN</a></div>
 <main>
 <div class="ms-wrap">
 <div class="ms-stage" id="stage">
@@ -182,7 +182,7 @@
       const fade = Math.min((now - t0) / 700, 1);
       angle = a0 + total * p;
       layout(angle, fade, null);
-      if (t < 1) requestAnimationFrame(frame); else finishSpin();
+      if (t < 1) requestAnimationFrame(frame); else { angle = norm(angle); finishSpin(); }
     }
     requestAnimationFrame(frame);
   }
@@ -234,10 +234,11 @@
   stage.addEventListener('mousedown', e => { pressStart(e.clientX, e.clientY, e.target); });
   window.addEventListener('mouseup', e => { if (drag) pressEnd(e.clientX, e.clientY); });
   function snapTo(raw) {
+    if (!isFinite(angle)) angle = 0;
+    if (!isFinite(raw)) raw = angle;
     const s = selectedIndex(raw);
-    let target = SEL - s * STEP;
-    while (target - angle > 180) target += 360;
-    while (target - angle < -180) target -= 360;
+    const base = SEL - s * STEP;
+    const target = angle + ((((base - angle) % 360) + 540) % 360) - 180;
     const a0 = angle, t0 = performance.now(), dur = 320;
     function frame(now) {
       const t = Math.min((now - t0) / dur, 1);
