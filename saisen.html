@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>369大明神 | Walter Purple</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+<style>
+.saisenhero{position:relative;width:100%;display:block}
+.saisenhero img{width:100%;display:block}
+.saisenhero .ttl{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 16px;text-align:center;color:#fff;background:linear-gradient(to top,rgba(20,26,38,.62),rgba(20,26,38,0))}
+.saisenhero .ttl .big{font-size:34px;letter-spacing:.35em;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.saisenhero .ttl .sub{margin-top:6px;font-size:13px;letter-spacing:.18em;opacity:.92}
+.yuisho{max-width:760px;margin:26px auto 6px;padding:0 20px;line-height:2.0;color:var(--lav-d);text-align:center;font-size:15px}
+.stage{max-width:560px;margin:22px auto 10px;padding:26px 20px 30px;background:rgba(255,255,255,.72);border:1px solid rgba(79,128,169,.25);border-radius:18px;box-shadow:0 10px 30px rgba(58,100,136,.12);text-align:center}
+.stage h2{font-size:17px;letter-spacing:.22em;color:var(--lav-d);margin:0 0 4px}
+.stage .step{font-size:13px;color:#7a8aa0;letter-spacing:.12em;min-height:20px}
+.boxwrap{position:relative;height:190px;margin:10px auto 4px;width:260px}
+.coin{position:absolute;left:50%;top:6px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe9a8,#e8c97a 55%,#c9a24d);border:2px solid #b18f3e;box-shadow:0 3px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-weight:700;color:#7a5c14;font-size:15px;opacity:0;transition:transform .45s ease-in,opacity .15s linear}
+.coin.show{opacity:1}
+.coin.drop{transform:translateY(86px)}
+.coin.gone{opacity:0}
+.saisenbox{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:210px;height:86px;background:linear-gradient(#a9743f,#8a5a2e);border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.28);transition:transform .09s}
+.saisenbox.shake{transform:translateX(-50%) translateY(2px)}
+.saisenbox:before{content:"";position:absolute;left:10px;right:10px;top:12px;height:10px;background:#5e3c1c;border-radius:5px;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.slats{position:absolute;left:14px;right:14px;top:34px;bottom:10px;display:flex;gap:7px}
+.slats i{flex:1;background:rgba(0,0,0,.28);border-radius:3px}
+.actbtn{display:inline-block;margin-top:14px;padding:13px 30px;border:none;border-radius:999px;background:var(--lav);color:#fff;font-size:16px;letter-spacing:.14em;cursor:pointer;box-shadow:0 6px 16px rgba(79,128,169,.35)}
+.actbtn:disabled{opacity:.35;box-shadow:none;cursor:default}
+.ritual{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.ritual span{width:40px;height:40px;border-radius:50%;border:2px solid #c9d4e2;display:flex;align-items:center;justify-content:center;font-size:14px;color:#93a5bb;background:#fff;transition:all .25s}
+.ritual span.done{background:#e8c97a;border-color:#c9a24d;color:#6d5312;transform:scale(1.08)}
+.hands{font-size:40px;line-height:1;margin-top:10px;transition:transform .18s;display:inline-block}
+.hands.clap{transform:scale(1.25)}
+.paybtn{display:none;margin-top:18px;padding:15px 34px;border-radius:999px;background:linear-gradient(135deg,#e8c97a,#c9a24d);color:#4a3808;font-size:17px;font-weight:700;letter-spacing:.1em;text-decoration:none;box-shadow:0 8px 20px rgba(201,162,77,.45)}
+.paybtn.show{display:inline-block}
+.paynote{display:none;margin-top:10px;font-size:12.5px;color:#7a8aa0;line-height:1.8}
+.paynote.show{display:block}
+.done-msg{display:none;margin-top:14px;color:var(--lav-d);font-size:15px;letter-spacing:.1em}
+.done-msg.show{display:block}
+.foot-links{text-align:center;margin:26px 0 40px;font-size:13px}
+.foot-links a{color:var(--lav-d)}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">HOME</a><a href="profile.html">PROFILE</a><a href="order.html">ORDER</a><a href="price.html">PRICE</a><a href="blog.html">BLOG</a><a href="podcast.html">PODCAST</a><a href="voice.html">VOICE</a><a href="music.html">MUSIC</a>
+<a href="glass-proto2.html">6. Words</a><a href="fashion.html">FASHION</a><a href="select.html">SELECT</a></div>
+
+<div class="saisenhero">
+<img src="saisen_shrine.jpg" alt="369大明神の社殿">
+<div class="ttl"><div class="big">369大明神</div><div class="sub">ミロクの世を願う、小さな社</div></div>
+</div>
+
+<p class="yuisho">369大明神は、ミロク（369）の世の到来を願ってお祀りする大明神です。<br>
+鎮まるのは、北緯40度線と東経140度線が交わる地、大館。<br>
+素数の国道が走り、米代川が大きく蛇行するこの土地で、<br>
+「君を待つ」という名の阪が、人を待ち続けてきました。</p>
+
+<div class="stage">
+<h2>ご参拝</h2>
+<div class="step" id="stepText">一、お賽銭を入れます</div>
+<div class="boxwrap">
+<div class="coin" id="coin">5</div>
+<div class="saisenbox" id="saisenbox"><div class="slats"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<button class="actbtn" id="coinBtn">お賽銭を入れる</button>
+<div class="hands" id="hands" style="visibility:hidden">🙏</div>
+<div class="ritual" id="ritual" style="visibility:hidden">
+<span>礼</span><span>礼</span><span>拍</span><span>拍</span><span>礼</span>
+</div>
+<button class="actbtn" id="ritualBtn" style="display:none">礼をする</button>
+<div class="done-msg" id="doneMsg">ありがとうございました。<br>願いが届きますように。</div>
+<a class="paybtn" id="payBtn" href="https://note.com/kunitokotachi369/n/nc9c7e115a201" target="_blank" rel="noopener">お賽銭を納める</a>
+<div class="paynote" id="payNote">ボタンを押すと note の参拝ページへ移ります。<br>お賽銭は、そちらの記事へのチップでお納めいただけます（PayPayでも納められます）。金額はお気持ちで結構です。</div>
+</div>
+
+<p class="foot-links"><a href="index.html">HOMEへ戻る</a></p>
+
+<script>
+(function(){
+  var stepText=document.getElementById('stepText');
+  var coin=document.getElementById('coin');
+  var box=document.getElementById('saisenbox');
+  var coinBtn=document.getElementById('coinBtn');
+  var hands=document.getElementById('hands');
+  var ritual=document.getElementById('ritual');
+  var ritualBtn=document.getElementById('ritualBtn');
+  var marks=ritual.querySelectorAll('span');
+  var doneMsg=document.getElementById('doneMsg');
+  var payBtn=document.getElementById('payBtn');
+  var payNote=document.getElementById('payNote');
+  var seq=['礼','礼','拍手','拍手','礼'];
+  var pos=0;
+  coinBtn.addEventListener('click',function(){
+    coinBtn.disabled=true;
+    coin.classList.add('show');
+    setTimeout(function(){ coin.classList.add('drop'); },60);
+    setTimeout(function(){
+      coin.classList.add('gone');
+      box.classList.add('shake');
+      setTimeout(function(){ box.classList.remove('shake'); },180);
+    },520);
+    setTimeout(function(){
+      coinBtn.style.display='none';
+      stepText.textContent='二、二礼二拍手一礼をします';
+      hands.style.visibility='visible';
+      ritual.style.visibility='visible';
+      ritualBtn.style.display='inline-block';
+      ritualBtn.textContent='礼をする';
+    },900);
+  });
+  ritualBtn.addEventListener('click',function(){
+    if(pos>=seq.length) return;
+    var kind=seq[pos];
+    marks[pos].classList.add('done');
+    if(kind==='拍手'){
+      hands.classList.add('clap');
+      setTimeout(function(){ hands.classList.remove('clap'); },200);
+    } else {
+      hands.style.transform='rotate(18deg)';
+      setTimeout(function(){ hands.style.transform=''; },220);
+    }
+    pos++;
+    if(pos<seq.length){
+      ritualBtn.textContent=(seq[pos]==='拍手')?'拍手をする':'礼をする';
+    } else {
+      ritualBtn.style.display='none';
+      stepText.textContent='三、お賽銭を納めます';
+      doneMsg.classList.add('show');
+      payBtn.classList.add('show');
+      payNote.classList.add('show');
+    }
+  });
+})();
+</script>
+</body>
+</html>
