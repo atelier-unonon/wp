@@ -40,6 +40,7 @@ body{background:#fff}
 .paynote.show{display:block}
 .done-msg{display:none;margin-top:14px;color:var(--lav-d);font-size:15px;letter-spacing:.1em}
 .done-msg.show{display:block}
+.bgmbtn{position:fixed;left:10px;bottom:10px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:rgba(74,45,109,.55);color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:0}
 .foot-links{text-align:center;margin:26px 0 40px;font-size:13px}
 .foot-links a{color:var(--lav-d)}
 @media (max-width:900px){
@@ -138,6 +139,37 @@ body{background:#fff}
       doneMsg.classList.add('show');
       payBtn.classList.add('show');
       payNote.classList.add('show');
+    }
+  });
+})();
+</script>
+<audio id="bgm" src="saisen_bgm.mp3" loop preload="auto"></audio>
+<button class="bgmbtn" id="bgmBtn" title="BGMを止める" aria-label="BGMを止める">❚❚</button>
+<script>
+(function(){
+  var bgm=document.getElementById('bgm');
+  var btn=document.getElementById('bgmBtn');
+  var started=false;
+  function startBgm(){
+    if(started) return;
+    started=true;
+    var pr=bgm.play();
+    if(pr&&pr.catch){ pr.catch(function(){ started=false; }); }
+  }
+  document.addEventListener('pointerdown',function(e){
+    if(e.target===btn) return;
+    startBgm();
+  });
+  btn.addEventListener('click',function(){
+    if(bgm.paused){
+      started=true;
+      bgm.play();
+      btn.textContent='❚❚';
+      btn.title='BGMを止める';
+    } else {
+      bgm.pause();
+      btn.textContent='♪';
+      btn.title='BGMを再生する';
     }
   });
 })();
