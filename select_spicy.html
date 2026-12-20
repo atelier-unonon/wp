@@ -69,6 +69,30 @@
   @media (max-width: 640px) {
     .ms-stage { width: min(100%, (100dvh - 96px) * 0.6887); }
   }
+  .ms-scroll {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px;
+    z-index: 11; background: rgba(17,17,17,.88); color: #fff; border: 1.5px solid #e8c97a;
+    border-radius: 999px; padding: 5px 14px; font-size: 10.5px; font-weight: 700;
+    letter-spacing: .1em; text-decoration: none; white-space: nowrap;
+  }
+  .sp-feature {
+    width: calc(100% - 32px); max-width: 760px; margin: 26px auto 44px;
+    background: rgba(255,255,255,.88); border-radius: 20px; box-sizing: border-box;
+    padding: 30px 26px 26px; color: #241b38;
+    box-shadow: 0 10px 30px rgba(60,30,110,.18);
+    font-family: sans-serif;
+  }
+  .sp-feature .sp-label { font-size: 11px; font-weight: 800; letter-spacing: .28em; color: #8a5aa8; margin-bottom: 10px; }
+  .sp-feature .sp-ttl { font-size: clamp(19px, 4.6vw, 26px); font-weight: 800; line-height: 1.5; margin: 0 0 16px; }
+  .sp-feature p { font-size: 14.5px; line-height: 2; margin: 0 0 14px; }
+  .sp-feature .sp-buy { border-top: 1px dotted rgba(90,60,140,.4); padding-top: 16px; margin-top: 4px; }
+  .sp-feature .sp-book { font-weight: 700; }
+  .sp-feature .sp-btn {
+    display: inline-block; background: #111; color: #fff; border: 1.5px solid #e8c97a;
+    border-radius: 999px; padding: 10px 22px; font-weight: 700; font-size: 14px;
+    text-decoration: none; letter-spacing: .05em;
+  }
+  .sp-feature .sp-note { font-size: 12px; color: #6a5a80; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -91,9 +115,21 @@
   </div>
   <div class="ms-hint" id="hint">ドラッグで入れ替わります</div>
   <button class="ms-replay" id="replay">もう一度回す</button>
+  <a class="ms-scroll" href="#sp-feature">▼ 特集はこの下</a>
 </div>
 </div>
 </main>
+<section class="sp-feature" id="sp-feature">
+  <div class="sp-label">SPICY 特集</div>
+  <h2 class="sp-ttl">千人以上の男を知った人妻の実話 ― Kindleで静かに売れています</h2>
+  <p>わたくしの知る、ある人妻の実話をまとめた本です。夫に隠れて千人以上の男と関係を持った女・頼子が、結婚前から結婚後までの歳月を、自分の言葉で赤裸々に綴りました。同窓会での告白に始まり、成田との一週間、同窓生との再会、スナックのママ時代、そして三沢の初夜へ。懺悔と欲望が交錯する日々は、読む者の胸に作り話では届かない重さを残します。</p>
+  <p>各章に挿絵を添えた Kindle 版は、宣伝らしい宣伝もしないまま、静かに一冊、また一冊と売れています。見つけた方だけが辿り着く本でしたが、この SPICY の一角から、正式にお届けすることにしました。わたくしが太鼓判を押す、真実の記録です。</p>
+  <div class="sp-buy">
+    <p class="sp-book">📖 『夫に隠れて千人以上のペニスを味わった妻: 子供達は他の男のタネだった』Walter Purple／Kindle版 ¥980</p>
+    <a class="sp-btn" href="https://www.amazon.co.jp/dp/B0HSJ36FFM">ご購入はこちら（Amazon）</a>
+    <p class="sp-note">※成人向け作品です。18歳未満の方はご遠慮ください。</p>
+  </div>
+</section>
 <footer>Walter Purple<br>369の世を、歌とことばで</footer>
 <script>
   const VIDEOS = [
