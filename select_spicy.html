@@ -59,8 +59,11 @@
   }
   .ms-replay {
     background: #111; color: #fff; border: 1.5px solid #e8c97a;
-    border-radius: 999px; padding: 6px 14px; font-size: 11px; font-weight: 700;
+    border-radius: 999px; padding: 0 14px; height: 28px; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1;
     letter-spacing: .08em; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s;
+    -webkit-appearance: none; appearance: none; margin: 0;
   }
   .ms-replay.show { opacity: 1; pointer-events: auto; }
   .ms-hint {
@@ -74,8 +77,10 @@
   }
   .ms-scroll {
     background: #722f37; color: #fff; border: 1.5px solid #722f37;
-    border-radius: 999px; padding: 6px 14px; font-size: 11px; font-weight: 700;
-    letter-spacing: .08em; text-decoration: none; white-space: nowrap;
+    border-radius: 999px; padding: 0 14px; height: 28px; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1;
+    letter-spacing: .08em; text-decoration: none; white-space: nowrap; margin: 0;
   }
   .sp-feature {
     width: calc(100% - 32px); max-width: 760px; margin: 26px auto 44px;
